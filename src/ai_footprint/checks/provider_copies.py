@@ -1,17 +1,37 @@
 """Checks for copies of your work and usage the provider keeps."""
 
-from ai_footprint.checks.base import RuleContext, exposure
+from ai_footprint.checks.base import Check, RuleContext, exposure
 from ai_footprint.harnesses.profile import Remedy
 from ai_footprint.model import (
     OTHER_TOOL_LOGIN,
     USAGE,
     AccountNote,
+    DeviceCheckFlag,
     Exposure,
     Fix,
     FixCommand,
     Lens,
     ToolReport,
 )
+
+
+def device_check(report: ToolReport, flag: DeviceCheckFlag, index: int) -> Check:
+    """One checklist row per cached flag, with no assumption that data was sent."""
+    title = f"{flag.key} device check flag {flag.value}"
+    if flag.as_of:
+        title += f" (cached {flag.as_of})"
+    found = []
+    if flag.concern:
+        found.append(
+            exposure(
+                report,
+                f"device-check-{index}",
+                Lens.COPIES,
+                f"{report.display_name} cached an enabled flag for {flag.key}. {flag.note}",
+                evidence=[title],
+            )
+        )
+    return Check(report.display_name, title, found, flag.note if flag.value == "unknown" else "")
 
 
 def rule_account_data(report: ToolReport, ctx: RuleContext) -> list[Exposure]:

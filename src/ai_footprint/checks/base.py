@@ -128,6 +128,7 @@ LABELS = {
     "duplicate-creds": "One provider's credentials in several places",
     "trust": "Trusted folders",
     "account-data": "Work shared with provider services",
+    "device-check": "Device check flag enabled",
     "usage-data": "Usage data sent to the vendor",
     "other-logins": "Ids read from another tool's login",
     "remote-control": "Remote control is turned on",

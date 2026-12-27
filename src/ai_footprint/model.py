@@ -436,6 +436,13 @@ class Setting:
 
 
 @dataclass
+class DeviceCheckFlag(Setting):
+    """A cached device check decision and the time of the snapshot, when known."""
+
+    as_of: str = ""
+
+
+@dataclass
 class ProgramStatus:
     """Enrollment evidence for a provider's trusted-access program."""
 

@@ -27,10 +27,12 @@ from ai_footprint.harnesses.base import (
     known_endpoints,
     resolve_roots,
 )
+from ai_footprint.harnesses.claude_desktop import umber_finch
 from ai_footprint.harnesses.common import (
     Claim,
     Context,
     binary_info,
+    binary_path,
     confirmed_settings,
     endpoints,
     load_json,
@@ -71,6 +73,7 @@ SESSIONS_BYPASS = f"sessions with permissionMode={BYPASS}"
 SESSIONS_CHROME_SKIP = f"sessions with chromePermissionMode={CHROME_SKIP}"
 TASKS_SKIP = "scheduled tasks that skip approval"
 EXTRA_CLAIMS: tuple[Claim, ...] = (
+    *umber_finch.CLAIMS,
     Claim("account token cache key", "oauth:tokenCacheV2"),
     Claim("extension secret prefix", ENCRYPTED_SETTING),
     Claim("SSH controller token store", "ssh-remote-server-state"),
@@ -201,6 +204,7 @@ def collect(ctx: Context, found: ToolPresence) -> tuple[ToolReport, Collected]:
     report.credentials = _credentials(ctx, support, app_config)
     report.processes = processes(ctx.system, PROFILE.process)
     report.settings = _settings(ctx, report, preferences, sessions, tasks, app_config)
+    report.settings.append(umber_finch.read(ctx, binary_path(report), support))
     report.extensions = (
         _mcp_rows(desktop_config, CONFIG)
         + _mcp_rows(load_object(folders["third_party"] / CONFIG), f"Claude-3p/{CONFIG}")
@@ -416,8 +420,7 @@ def _settings(
     allowlist = _allowlist(app_config)
     if allowlist is not None:
         rows.append((allowlist, "dxt:allowlistEnabled"))
-    binary = report.binaries[0].resolved if report.binaries else ""
-    return confirmed_settings(ctx, binary, rows)
+    return confirmed_settings(ctx, binary_path(report), rows)
 
 
 def kinds(sessions: Iterable[Session]) -> str:

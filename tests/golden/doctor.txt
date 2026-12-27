@@ -147,6 +147,7 @@ Claude Desktop
   not checked  Usage data carries no id read from another tool's login (no usage data this tool sends its vendor is known to this audit)
   clear    Remote control of this machine is off
   not checked  No stored login left unused (no stored login records when it expires)
+  not checked  Umber Finch device check flag unknown (No feature cache file (fcache))
 Codex CLI
   REVIEW   Approval not turned off by a recorded setting
              Codex CLI skips approval prompts in some sessions (approval_policy = never and
@@ -418,7 +419,7 @@ Host
 
 Probe binaries: 0/0 verified (absolute path, not group/other-writable, Apple-signed on macOS)
 Fix commands:   23/56 validated (syntax, programs, targets, subcommands, config keys)
-Tool claims:    72/76 found in the installed binaries (endpoints, signature traits, config keys, log and behaviour markers)
+Tool claims:    74/78 found in the installed binaries (endpoints, signature traits, config keys, log and behaviour markers)
 Commands run by this audit: 42 (probes and --version/--help runs)
   ✗ claude mcp remove ghost -s user → program 'claude': not found on PATH; claude installed: binary not found; cannot confirm
   ✗ Add cli_auth_credentials_store = "keyring" to ~/.codex/config.toml → codex binary: not installed; cannot confirm
@@ -457,5 +458,5 @@ Commands run by this audit: 42 (probes and --version/--help runs)
   ✗ claims about Codex CLI ? → binary on PATH: not found; claims unchecked
   ✗ claims about OpenCode ? → binary on PATH: not found; claims unchecked
   ✗ claims about pi ? → binary on PATH: not found; claims unchecked
-Result: 42 to review · 41 clear · 47 not checked  (exit 1)
+Result: 42 to review · 41 clear · 48 not checked  (exit 1)
 Secret scan skipped in doctor mode; run without --doctor for the full audit.

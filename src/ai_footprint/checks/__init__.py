@@ -18,7 +18,7 @@ from ai_footprint.checks import (
 )
 from ai_footprint.checks.base import Check, Checklist, HostRule, Rule, RuleContext
 from ai_footprint.checks.steering import approval_keys
-from ai_footprint.model import AuditReport
+from ai_footprint.model import AuditReport, DeviceCheckFlag
 
 __all__ = [
     "HOST_RULES",
@@ -186,6 +186,11 @@ def evaluate(audit: AuditReport, ctx: RuleContext) -> Checklist:
             tool.exposures.extend(found)
             unchecked = "" if found else rule.needs(tool, ctx)
             checklist.append(Check(tool.display_name, rule.check, found, unchecked))
+        flags = (s for s in tool.settings if isinstance(s, DeviceCheckFlag))
+        for index, flag in enumerate(flags, start=1):
+            check = provider_copies.device_check(tool, flag, index)
+            tool.exposures.extend(check.found)
+            checklist.append(check)
     for rule in HOST_RULES:
         found = rule.fn(audit, ctx)
         audit.host_exposures.extend(found)

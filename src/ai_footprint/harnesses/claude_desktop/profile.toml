@@ -116,6 +116,12 @@ category = "config"
 description = "Saved presets for new Code sessions, per account"
 
 [[artifacts]]
+label = "Feature cache"
+path = "{support}/fcache"
+category = "config"
+description = "Cached feature decisions, including the Umber Finch device check flag"
+
+[[artifacts]]
 label = "Device registry"
 path = "{support}/ant-device-registry.json"
 category = "config"
