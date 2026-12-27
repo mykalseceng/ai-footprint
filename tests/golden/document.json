@@ -313,6 +313,13 @@
       "unchecked": "no stored login records when it expires"
     },
     {
+      "check": "Umber Finch device check flag unknown",
+      "exposed": false,
+      "exposures": [],
+      "scope": "Claude Desktop",
+      "unchecked": "No feature cache file (fcache)"
+    },
+    {
       "check": "Approval not turned off by a recorded setting",
       "exposed": true,
       "exposures": [
@@ -1118,6 +1125,16 @@
         {
           "detail": "found in binary",
           "name": "setting keepAwakeEnabled: 'keepAwakeEnabled'",
+          "passed": true
+        },
+        {
+          "detail": "found in binary",
+          "name": "Umber Finch module: 'umber-finch.bin'",
+          "passed": true
+        },
+        {
+          "detail": "found in binary",
+          "name": "Umber Finch feature flag: '4002574122'",
           "passed": true
         },
         {
@@ -3696,6 +3713,13 @@
           "key": "desktop extension allowlist",
           "note": "With the allowlist off, any extension in the directory can be installed",
           "value": "on for 0 of 1 organization"
+        },
+        {
+          "as_of": "",
+          "concern": false,
+          "key": "Umber Finch",
+          "note": "No feature cache file (fcache)",
+          "value": "unknown"
         }
       ],
       "stats": {
@@ -6659,8 +6683,8 @@
           "value": 43
         },
         {
-          "detail": "41 clear, 47 not checked because their input is not recorded for that tool (same checks as --doctor)",
-          "display": "42 of 130",
+          "detail": "41 clear, 48 not checked because their input is not recorded for that tool (same checks as --doctor)",
+          "display": "42 of 131",
           "id": "checks",
           "label": "Checks with a signal",
           "value": 42
@@ -6790,7 +6814,7 @@
             "value": 4
           },
           {
-            "detail": "4 of 20 checks returned a signal, 9 not checked",
+            "detail": "4 of 21 checks returned a signal, 10 not checked",
             "display": "4",
             "id": "signals",
             "label": "Signals to review",

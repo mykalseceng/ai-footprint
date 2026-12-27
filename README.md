@@ -30,6 +30,21 @@ when a check fails.
 interfaces, starts each tool idle with no prompt for 60 seconds, and names every host its
 processes reached from the TLS server name, HTTP Host header or DNS answer in the capture.
 
+## Claude Desktop device check
+
+Run `uv run ai-footprint claude_desktop --doctor` and look for **Umber Finch**.
+The same check appears in the dashboard, HTML report and JSON output.
+
+- **REVIEW** means the cached flag is enabled.
+- **clear** means the cached flag is disabled.
+- **not checked** means the decision is unknown. The audit gives the reason, for example
+  an unrecognized app build, a missing flag or a cache older than 24 hours.
+
+The audit checks the installed app and reads the first-party feature snapshot in
+`~/Library/Application Support/Claude/fcache` offline. The timestamp shows when Desktop
+cached the decision. The flag can change remotely and cannot establish whether the
+check ever ran or sent data.
+
 ## Harnesses
 
 Each tool is a package under `src/ai_footprint/harnesses/<tool>/`. Its `profile.toml` holds
